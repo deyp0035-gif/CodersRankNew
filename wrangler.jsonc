@@ -1,0 +1,13 @@
+{
+  "name": "coders-rank-studios",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-01-01",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  }
+}
