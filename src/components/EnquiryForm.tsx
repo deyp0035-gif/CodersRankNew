@@ -99,6 +99,14 @@ export function EnquiryForm({ defaultService, defaultIndustry, compact = false }
           renderedAt,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setStatus('error');
+        setErrorMessage(
+          `Direct form API is unavailable on this static host. Please send your brief directly to ${SITE_CONFIG.contact.email} or via WhatsApp on ${SITE_CONFIG.contact.phoneDisplay}.`
+        );
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setStatus('error');

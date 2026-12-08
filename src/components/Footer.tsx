@@ -23,6 +23,12 @@ export function Footer() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, consent, website }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setStatus('error');
+        setFeedback(`Newsletter API is unavailable on this static host. Please email ${SITE_CONFIG.contact.email} to subscribe.`);
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setStatus('error');
